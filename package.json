@@ -2,7 +2,7 @@
   "name": "gods-eye-view",
   "private": true,
   "version": "0.4.0",
-  "description": "A real-time intelligence console for planet Earth \u2014 photorealistic 3D globe, live aircraft/ships/satellites/earthquakes/CCTV, and hands-free voice control. Runs in a browser.",
+  "description": "A real-time intelligence console for planet Earth — photorealistic 3D globe, live aircraft/ships/satellites/earthquakes/CCTV, and hands-free voice control. Runs in a browser or as a Capacitor iOS app.",
   "type": "module",
   "license": "MIT",
   "author": "Bilawal Sidhu",
@@ -49,6 +49,9 @@
     "opensky:import": "./scripts/opensky-import-client.sh",
     "build": "vite build",
     "build:panel": "node scripts/build-panel.mjs",
+    "ios:sync": "node scripts/ios-sync.mjs",
+    "ios:assets": "node scripts/generate-ios-assets.mjs",
+    "ios:open": "cap open ios",
     "preview": "vite preview",
     "test": "node scripts/run-unit-tests.mjs",
     "test:track": "node scripts/track-regression.mjs",
@@ -63,6 +66,8 @@
     "mcp": "node server/mcp/stdio.js"
   },
   "dependencies": {
+    "@capacitor/core": "8.7.1",
+    "@capacitor/ios": "8.7.1",
     "@jtarrio/signals": "^0.10.0",
     "@jtarrio/webrtlsdr": "^3.0.6",
     "@mapbox/vector-tile": "^3.0.0",
@@ -85,6 +90,7 @@
     "vue-i18n": "^11.4.15"
   },
   "devDependencies": {
+    "@capacitor/cli": "8.7.1",
     "@happy-dom/global-registrator": "^20.14.6",
     "@vitejs/plugin-vue": "^6.1.1",
     "@vue/test-utils": "^2.5.1",

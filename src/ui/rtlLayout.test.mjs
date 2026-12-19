@@ -49,7 +49,10 @@ test('phone top-bar actions mirror with the logo', () => {
   const mobile = sheet('mobile-shell.css');
   const actions = ruleBody(mobile, 'body.mobile-shell #top-center-actions');
   assert.match(actions, /inset-inline-start: auto;/);
-  assert.match(actions, /inset-inline-end: 12px;/);
+  assert.match(
+    actions,
+    /inset-inline-end: max\(12px, env\(safe-area-inset-right, 0px\)\);/,
+  );
   assert.doesNotMatch(actions, /(?:^|\s)right:/);
   const corner = ruleBody(mobile, 'body.mobile-shell #corner-actions');
   assert.match(corner, /inset-inline-end: 12px;/);

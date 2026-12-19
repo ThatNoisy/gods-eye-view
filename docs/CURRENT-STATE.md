@@ -6013,6 +6013,25 @@ the manifest fields and that each committed PNG is square at its declared size.
 It also builds the install links under `base: '/example/'` and asserts every
 emitted link and manifest URL stays inside that base.
 
+## iOS app shell
+
+`ios/App/App.xcodeproj` is a Capacitor 8 WKWebView target for iPhone and iPad.
+By default it bundles `dist` inside the app, so no local server is needed to
+install or launch it. The globe and bundled datasets work; live provider feeds
+need the network and, for server-brokered layers, an optional build-time
+`GEV_IOS_SERVER_URL`. That URL keeps every relative `/api` call same-origin and
+private keys on the server. With no URL the bundled page opens and server-bound
+live layers report their source unavailable.
+
+`npm run ios:sync` builds `dist`, runs `npx cap sync ios` and verifies the
+generated native config. The phone layout is the existing
+`src/ui/mobileShell.js` shell; `index.html` now sets `viewport-fit=cover` and the
+shell consumes the safe-area insets. Microphone/location usage strings, ATS
+local-network access, light status-bar content and the iPadOS 26 window-chrome
+compatibility flag live in `ios/App/App/Info.plist`. The app icon, launch logo
+and privacy manifest are in `ios/App/App/Assets.xcassets` and
+`ios/App/App/PrivacyInfo.xcprivacy`. See [IOS.md](IOS.md).
+
 ## Local build preview
 
 After `npm run build`, `npm run preview` serves the built app with the same data

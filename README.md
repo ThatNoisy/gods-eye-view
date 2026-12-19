@@ -525,6 +525,15 @@ This started as a mad science experiment that suddenly blew up. Next thing you k
 
 More reconstructions, interviews and press: [godseyeview.ai/press](https://godseyeview.ai/press/) · [the full series on YouTube](https://youtube.com/playlist?list=PL6qSg2I-7_koPbDnSMo0QeeHX_RknA2uv&si=nBGYMoHWQw41v93Q)
 
+## iOS app
+
+The repository includes a Capacitor iOS project for iPhone and iPad. It bundles
+the same Vue/Cesium application inside the app, so no local server is needed to
+install or launch it. The globe and bundled datasets ship with the app; live
+feeds are network services, and an optional server URL enables the layers that
+need the repository's provider proxies. Build, sign and install it with Xcode or
+Codemagic following [docs/IOS.md](docs/IOS.md).
+
 ---
 
 ## 🔧 Under the Hood
