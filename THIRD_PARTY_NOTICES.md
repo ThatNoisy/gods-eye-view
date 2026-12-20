@@ -6,6 +6,16 @@ Street Level viewer, the Data Library's GeoParquet reader, the GNSS Integrity
 layer's hexagon grid, Recent Imagery's Sentinel-2 reader and workflow buffers; the complete resolved dependency inventory remains in
 `package-lock.json`.
 
+## Capacitor iOS
+
+- Packages: `@capacitor/core` 8.7.1, `@capacitor/ios` 8.7.1 and
+  `@capacitor/cli` 8.7.1 (the native iOS shell; `@capacitor/ios` bundles the
+  Capacitor and Cordova runtime sources)
+- Author: Ionic Team
+- Source: <https://github.com/ionic-team/capacitor>
+- License: MIT
+- License text: <https://github.com/ionic-team/capacitor/blob/main/LICENSE>
+
 ## Web RTL-SDR
 
 - Package: `@jtarrio/webrtlsdr` 3.0.6

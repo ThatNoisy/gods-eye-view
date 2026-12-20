@@ -1,0 +1,90 @@
+# God's Eye View — iOS cloud builds
+#
+# Codemagic builds the Capacitor shell and the web bundle together. The default
+# workflows build a fully bundled app and need no server. To enable the live
+# layers that use the repository's provider proxies, add `GEV_IOS_SERVER_URL`
+# (the HTTPS URL of a running God's Eye View server) as an app environment
+# variable before starting the build.
+#
+# Signing: connect an Apple Developer integration in Codemagic, then set the
+# bundle identifier below to one your team owns. `ios-testflight` needs an App
+# Store Connect integration; `ios-adhoc` needs the target iPhone's UDID
+# registered in the ad hoc provisioning profile.
+#
+# See docs/IOS.md for the full build, signing and install walkthrough.
+workflows:
+  ios-testflight:
+    name: God's Eye View — TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 24.14.0
+      xcode: 26.0
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: ai.godseyeview.app
+    scripts:
+      - name: Install dependencies
+        script: npm ci
+      - name: Build the web app and sync iOS
+        script: npm run ios:sync
+      - name: Apply the signing profile
+        script: xcode-project use-profiles
+      - name: Build the signed IPA
+        script: xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+
+  ios-adhoc:
+    name: God's Eye View — ad hoc install
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 24.14.0
+      xcode: 26.0
+      ios_signing:
+        distribution_type: ad_hoc
+        bundle_identifier: ai.godseyeview.app
+    scripts:
+      - name: Install dependencies
+        script: npm ci
+      - name: Build the web app and sync iOS
+        script: npm run ios:sync
+      - name: Apply the signing profile
+        script: xcode-project use-profiles
+      - name: Build the ad hoc IPA
+        script: xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+
+  ios-simulator:
+    name: God's Eye View — simulator build
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 24.14.0
+      xcode: 26.0
+    scripts:
+      - name: Install dependencies
+        script: npm ci
+      - name: Build the web app and sync iOS
+        script: npm run ios:sync
+      - name: Build for the simulator
+        script: |
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -derivedDataPath build/ios \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+    artifacts:
+      - build/ios/Build/Products/Debug-iphonesimulator/*.app
+      - /tmp/xcodebuild_logs/*.log
